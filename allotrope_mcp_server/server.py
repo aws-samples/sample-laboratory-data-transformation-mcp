@@ -291,7 +291,7 @@ async def fetch_asm_document(asm_document_uri: str, output_dir: str = '') -> str
 
     Args:
         asm_document_uri: Fully-qualified URI starting with
-            ``http://purl.allotrope.org``.
+            ``https://purl.allotrope.org``.
         output_dir: Base directory for saving the document.  Defaults to the
             current working directory when empty.
 
