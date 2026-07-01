@@ -174,9 +174,9 @@ Returns the full metadata for a specific ASM model by name. Looks up the model i
 ```json
 {
   "description": "...",
-  "asm_manifest": "http://purl.allotrope.org/manifests/...",
-  "asm_json_schema": "http://purl.allotrope.org/json-schemas/...",
-  "asm_data_instance_examples": ["http://purl.allotrope.org/test/..."]
+  "asm_manifest": "https://purl.allotrope.org/manifests/...",
+  "asm_json_schema": "https://purl.allotrope.org/json-schemas/...",
+  "asm_data_instance_examples": ["https://purl.allotrope.org/test/..."]
 }
 ```
 
@@ -188,12 +188,12 @@ Downloads a raw ASM JSON document from the Allotrope PURL repository (`purl.allo
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `asm_document_uri` | string | Yes | Fully-qualified URI starting with `http://purl.allotrope.org` (case-sensitive). |
+| `asm_document_uri` | string | Yes | Fully-qualified URI starting with `https://purl.allotrope.org` (case-sensitive). |
 | `output_dir` | string | No | Base directory for saving the document. Defaults to the current working directory. |
 
 **Behavior:**
 
-- Rejects URIs that do not start with `http://purl.allotrope.org` (case-sensitive) — no network call is made on rejection
+- Rejects URIs that do not start with `https://purl.allotrope.org` (case-sensitive) — no network call is made on rejection
 - If the file already exists at the derived local path, returns the path immediately without re-downloading
 - Downloads the document and validates it is well-formed JSON before writing
 - Creates parent directories as needed and saves the document as UTF-8 JSON with 2-space indentation
@@ -273,7 +273,7 @@ Validates a field mapping file produced by a custom converter script. Reads the 
 ### What the server provides
 
 - **Path traversal protection** — `validate_asm_schema` and `fetch_asm_document` resolve and sanitise all caller-supplied file paths. Paths that escape the intended working directory are rejected before any file I/O occurs.
-- **HTTPS-only external requests** — `fetch_asm_document` enforces a hard-coded `http://purl.allotrope.org` URI prefix check. Any URI that does not match this origin is rejected without making a network call.
+- **HTTPS-only external requests** — `fetch_asm_document` enforces a hard-coded `https://purl.allotrope.org` URI prefix check. Any URI that does not match this origin is rejected without making a network call.
 - **File size limits** — `validate_asm_schema` enforces a maximum file size before reading documents or schemas into memory, preventing resource exhaustion from oversized inputs.
 - **Recursive schema depth limit** — JSON Schema validation caps recursion depth to guard against stack overflow or CPU exhaustion from schemas with circular `$ref` cycles.
 - **Error message sanitisation** — internal filesystem paths and stack traces are stripped from error responses returned to the MCP client.
